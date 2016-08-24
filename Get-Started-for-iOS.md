@@ -35,7 +35,6 @@
 class SampleMaioListener : public maio::MaioListener {
 private:
     // イベントが起きた際に呼び出されるメソッドを宣言します。使用しないメソッドは宣言する必要はありません。
-    ~SampleMaioListener();
     void onInitialized();
     void onChangedCanShow(const char *zoneId, const bool newValue);
     void onStartAd(const char *zoneId);
@@ -57,7 +56,6 @@ using maio::MaioPlugin;
 using maio::MaioListener;
 using maio::FailReason;
 
-SampleMaioListener::~SampleMaioListener(){}
 void SampleMaioListener::onInitialized(){
     // 広告表示準備完了時の処理
     printf("初期化が完了しました\n");
