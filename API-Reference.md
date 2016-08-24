@@ -34,7 +34,7 @@
 - *adTestMode*
 
   広告のテスト配信を行う場合には `true` 、 それ以外の場合は `false`。  
-  アプリ開発中は `true` にし、ストアに提出する際は `false` にしてください。（規定値は `false`）
+  アプリ開発中は `true` にし、ストアに提出する際は `false` にしてください。（既定値は `false`）
 
 ##### Declaration
 
@@ -67,7 +67,7 @@ static void start(char *mediaId, MaioListener *listener);
 ```
 --
 #### canShow()
-規定のゾーンの広告表示準備が整っていれば `true` 、そうでなければ `false` を返します。
+既定のゾーンの広告表示準備が整っていれば `true` 、そうでなければ `false` を返します。
 ##### Declaration
 
 ```cpp
