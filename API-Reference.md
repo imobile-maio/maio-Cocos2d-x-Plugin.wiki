@@ -136,7 +136,7 @@ static void setListener(MaioListener *listener);
 ##### Declaration
 
 ```cpp
-  virtual void onInitialized();
+virtual void onInitialized();
 ```
 --
 #### onChangedCanShow(const char *zoneId, const bool newValue)
@@ -152,7 +152,7 @@ static void setListener(MaioListener *listener);
 
 ##### Declaration
 ```cpp
-  virtual void onChangedCanShow(const char *zoneId, const bool newValue);
+virtual void onChangedCanShow(const char *zoneId, const bool newValue);
 ```
 --
 #### onStartAd(const char *zoneId)
