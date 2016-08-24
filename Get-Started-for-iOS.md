@@ -201,3 +201,6 @@ bool AppDelegate::applicationDidFinishLaunching() {
 
     // 省略
 ```
+
+実行時に以下のように表示されれば成功です。  
+![](https://github.com/imobile-maio/maio-Cocos2d-x-Plugin/blob/wiki/image03.png)
