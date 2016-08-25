@@ -187,7 +187,7 @@ virtual void onStartAd(const char *zoneId);
 - *rewardParam*
 
   ゾーンがリワード型に設定されている場合、予め管理画面にて設定してある任意の文字列パラメータが渡されます。  
-  それ以外の場合は `NULL` が返されます。
+  それ以外の場合は*空文字*が返されます。
   
 ##### Declaration
 ```cpp
