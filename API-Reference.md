@@ -3,23 +3,23 @@
 ### Methods
 - [getSdkVersion()](#getsdkversion)
 - [setAdTestMode(bool adTestMode)](#setadtestmodebool-adtestmode)
-- [start(char *mediaId, MaioListener *listener)](#startchar-mediaid-maiolistener-listener)
+- [start(const std::string &mediaId, MaioListener *listener)](#startchar-mediaid-maiolistener-listener)
 - [canShow()](#canshow)
-- [canShow(char *zoneId)](#canshowchar-zoneid)
+- [canShow(const std::string &zoneId)](#canshowchar-zoneid)
 - [show()](#show)
-- [show(char *zoneId)](#showchar-zoneid)
+- [show(const std::string &zoneId)](#showchar-zoneid)
 - [setListener(MaioListener *listener)](#setlistenermaiolistener-listener)
 
 ## MaioListener Class
 
 ### Methods
 - [onInitialized()](#oninitialized)
-- [onChangedCanShow(const char *zoneId, const bool newValue)](#onchangedcanshowconst-char-zoneid-const-bool-newvalue)
-- [onStartAd(const char *zoneId)](#onstartadconst-char-zoneid)
-- [onFinishedAd(const char *zoneId, const int playtime, const bool skipped, const char  *rewardParam)](#onfinishedadconst-char-zoneid-const-int-playtime-const-bool-skipped-const-char-rewardparam)
-- [onClickedAd(const char *zoneId)](#onclickedadconst-char-zoneid)
-- [onClosedAd(const char *zoneId)](#onclosedadconst-char-zoneid)
-- [onFailed(const char *zoneId, const FailReason reason)](#onfailedconst-char-zoneid-const-failreason-reason)
+- [onChangedCanShow(const std::string zoneId, const bool newValue)](#onchangedcanshowconst-char-zoneid-const-bool-newvalue)
+- [onStartAd(const std::string zoneId)](#onstartadconst-char-zoneid)
+- [onFinishedAd(const std::string zoneId, const int playtime, const bool skipped, const std::string rewardParam)](#onfinishedadconst-char-zoneid-const-int-playtime-const-bool-skipped-const-char-rewardparam)
+- [onClickedAd(const std::string zoneId)](#onclickedadconst-char-zoneid)
+- [onClosedAd(const std::string zoneId)](#onclosedadconst-char-zoneid)
+- [onFailed(const std::string zoneId, const FailReason reason)](#onfailedconst-char-zoneid-const-failreason-reason)
 
 ### [FailReason Enum](#failreason-enum-1)
 
@@ -47,10 +47,10 @@ maio SDK のバージョンを返します。
 
 ##### Declaration
 ```cpp
-static char *getSdkVersion();
+static std::string getSdkVersion();
 ```
 --
-#### start(char *mediaId, MaioListener *listener)
+#### start(const std::string &mediaId, MaioListener *listener)
 SDK のセットアップを開始します。
 ##### Parameters
 - *mediaId*
@@ -63,7 +63,7 @@ SDK のセットアップを開始します。
 ##### Declaration
 
 ```cpp
-static void start(char *mediaId, MaioListener *listener);
+static void start(const std::string &mediaId, MaioListener *listener);
 ```
 --
 #### canShow()
@@ -74,7 +74,7 @@ static void start(char *mediaId, MaioListener *listener);
 static bool canShow();
 ```
 --
-#### canShow(char *zoneId)
+#### canShow(const std::string &zoneId)
 指定したゾーンの広告表示準備が整っていれば `true` 、そうでなければ `false` を返します。
 ##### Parameters
 - *zoneId*
@@ -107,7 +107,7 @@ static void show();
 ##### Declaration
 
 ```cpp
-static void show(char *zoneId);
+static void show(const std::string &zoneId);
 ```
 --
 #### setListener(MaioListener *listener)
@@ -139,7 +139,7 @@ static void setListener(MaioListener *listener);
 virtual void onInitialized();
 ```
 --
-#### onChangedCanShow(const char *zoneId, const bool newValue)
+#### onChangedCanShow(const std::string zoneId, const bool newValue)
 広告の配信可能状態が変更された際に呼ばれます。
 
 ##### Parameters
@@ -152,10 +152,10 @@ virtual void onInitialized();
 
 ##### Declaration
 ```cpp
-virtual void onChangedCanShow(const char *zoneId, const bool newValue);
+virtual void onChangedCanShow(const std::string zoneId, const bool newValue);
 ```
 --
-#### onStartAd(const char *zoneId)
+#### onStartAd(const std::string zoneId)
 広告が再生される直前に呼ばれます。  
 最初の再生開始の直前にのみ呼ばれ、リプレイ再生の直前には呼ばれません。
 
@@ -166,10 +166,10 @@ virtual void onChangedCanShow(const char *zoneId, const bool newValue);
 
 ##### Declaration
 ```cpp
-virtual void onStartAd(const char *zoneId);
+virtual void onStartAd(const std::string zoneId);
 ```
 --
-#### onFinishedAd(const char *zoneId, const int playtime, const bool skipped, const char *rewardParam)
+#### onFinishedAd(const std::string zoneId, const int playtime, const bool skipped, const std::string rewardParam)
 広告の再生が終了したら呼ばれます。  
 最初の再生終了時にのみ呼ばれ、リプレイ再生の終了時には呼ばれません。
 
@@ -191,13 +191,13 @@ virtual void onStartAd(const char *zoneId);
   
 ##### Declaration
 ```cpp
-virtual void onFinishedAd(const char *zoneId, 
+virtual void onFinishedAd(const std::string zoneId, 
                           const int playtime, 
                           const bool skipped, 
-                          const char *rewardParam);
+                          const std::string rewardParam);
 ```
 --
-#### onClickedAd(const char *zoneId)
+#### onClickedAd(const std::string zoneId)
 広告がタップされ、ストアや外部リンクへ遷移した時に呼ばれます。
 
 ##### Parameters
@@ -207,10 +207,10 @@ virtual void onFinishedAd(const char *zoneId,
   
 ##### Declaration
 ```cpp
-virtual void onClickedAd(const char *zoneId);
+virtual void onClickedAd(const std::string zoneId);
 ```
 --
-#### onClosedAd(const char *zoneId)
+#### onClosedAd(const std::string zoneId)
 広告が閉じられた際に呼ばれます。
 
 ##### Parameters
@@ -220,10 +220,10 @@ virtual void onClickedAd(const char *zoneId);
 
 ##### Declaration
 ```cpp
-virtual void onClosedAd(const char *zoneId);
+virtual void onClosedAd(const std::string zoneId);
 ```
 --
-#### onFailed(const char *zoneId, const FailReason reason)
+#### onFailed(const std::string zoneId, const FailReason reason)
 SDK 内でエラーを検知した際に呼ばれます。  
 発生タイミングは不定ですので、ログ出力やエラー計測以外の**具体的な処理（ビジネスロジック等）を行わないで**下さい。
 
@@ -231,14 +231,14 @@ SDK 内でエラーを検知した際に呼ばれます。
 - *zoneId*
 
   エラーに関連するゾーンの識別子。  
-  ネットワークエラーなどゾーンに紐づかないエラーの場合には `NULL` が入ります。
+  ネットワークエラーなどゾーンに紐づかないエラーの場合には *空文字* が入ります。
 - *reason*
 
   エラーの理由を示す列挙値
   
 ##### Declaration
 ```cpp
-virtual void onFailed(const char *zoneId, const FailReason reason);
+virtual void onFailed(const std::string zoneId, const FailReason reason);
 ```
 
 ## FailReason Enum
