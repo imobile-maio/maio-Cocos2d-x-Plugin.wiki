@@ -51,38 +51,41 @@ private:
 - SampleMaioListener.cpp
 ```cpp
 #include "SampleMaioListener.hpp"
+#include <iostream>
 
 using maio::MaioPlugin;
 using maio::MaioListener;
 using maio::FailReason;
+using std::cout;
+using std::endl;
 
 void SampleMaioListener::onInitialized(){
     // 広告表示準備完了時の処理
-    printf("初期化が完了しました\n");
+    cout << "初期化が完了しました" << endl;
 };
-void SampleMaioListener::onChangedCanShow(const char *zoneId, const bool newValue) {
+void SampleMaioListener::onChangedCanShow(const std::string zoneId, const bool newValue) {
     // 広告の配信可能状態が変更された際の処理
-    printf("配信可能状態が変更されました\n");
+    cout << "配信可能状態が変更されました" << endl;
 };
-void SampleMaioListener::onStartAd(const char *zoneId) {
+void SampleMaioListener::onStartAd(const std::string zoneId) {
     // 広告が再生開始された際の処理
-    printf("再生開始しました\n");
+    cout << "再生開始しました" << endl;
 };
-void SampleMaioListener::onFinishedAd(const char *zoneId, const int playtime, const bool skipped, const char *rewardParam){
+void SampleMaioListener::onFinishedAd(const std::string zoneId, const int playtime, const bool skipped, const std::string rewardParam){
     // 広告の再生が完了した際の処理
-    printf("再生終了しました Playtime: %dsec Skipped: %d\n", playtime, skipped);
+    cout << "再生終了しました Playtime: " << playtime << "sec Skipped: " << skipped << endl;
 };
-void SampleMaioListener::onClickedAd(const char *zoneId){
+void SampleMaioListener::onClickedAd(const std::string zoneId){
     // 広告がクリックされた際の処理
-    printf("ストア遷移しました\n");
+    cout << "ストア遷移しました" << endl;
 };
-void SampleMaioListener::onClosedAd(const char *zoneId){
+void SampleMaioListener::onClosedAd(const std::string zoneId){
     // エンドカードが閉じられた際の処理
-    printf("エンドカードが閉じられました\n");
+    cout <<"エンドカードが閉じられました" << endl;
 };
-void SampleMaioListener::onFailed(const char *zoneId, const FailReason reason){
+void SampleMaioListener::onFailed(const std::string zoneId, const FailReason reason){
     // エラーが発生した際の処理
-    printf("エラーが発生しました\n FailReason: %d\n", reason);
+    cout << "エラーが発生しました FailReason: " << (int)reason << endl;
 };
 ```
 
@@ -117,6 +120,7 @@ private:
 ```cpp
 #include "AppDelegate.h"
 #include "HelloWorldScene.h"
+#include <iostream>
 
 using maio::MaioPlugin;
 using maio::MaioListener;
@@ -131,7 +135,7 @@ AppDelegate::~AppDelegate() {
 
 bool AppDelegate::applicationDidFinishLaunching() {
     // Maio SDK Version
-    printf("Maio SDK Version: %s\n", MaioPlugin::getSdkVersion());
+    std::cout << "Maio SDK Version: " << MaioPlugin::getSdkVersion().c_str() << std::endl;
     // AdTestModeを設定（ストアに提出する際はコメントアウトしてください）
     MaioPlugin::setAdTestMode(true);
     //MaioListenerのインスタンスを作成
