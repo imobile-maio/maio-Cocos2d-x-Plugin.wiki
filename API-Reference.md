@@ -3,9 +3,9 @@
 ### Methods
 - [getSdkVersion()](#getsdkversion)
 - [setAdTestMode(bool adTestMode)](#setadtestmodebool-adtestmode)
-- [start(const std::string &mediaId, MaioListener *listener)](#startchar-mediaid-maiolistener-listener)
+- [start(const std::string &mediaId, MaioListener *listener)](#startconst-stdstring-mediaid-maiolistener-listener)
 - [canShow()](#canshow)
-- [canShow(const std::string &zoneId)](#canshowchar-zoneid)
+- [canShow(const std::string &zoneId)](#canshowconst-stdstring-zoneid)
 - [show()](#show)
 - [show(const std::string &zoneId)](#showchar-zoneid)
 - [setListener(MaioListener *listener)](#setlistenermaiolistener-listener)
@@ -84,7 +84,7 @@ static bool canShow();
 ##### Declaration
 
 ```cpp
-static bool canShow(char *zoneId);
+static bool canShow(const std::string &zoneId);
 ```
 --
 #### show()
@@ -96,7 +96,7 @@ static bool canShow(char *zoneId);
 static void show();
 ```
 --
-#### show(char *zoneId)
+#### show(const std::string &zoneId)
 指定したゾーンの広告を表示します。
 
 ##### Parameters
