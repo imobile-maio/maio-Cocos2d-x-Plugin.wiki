@@ -129,7 +129,7 @@ using maio::FailReason;
 // 省略
 
 AppDelegate::~AppDelegate() {
-    MaioPlugin::setListener(NULL);
+    MaioPlugin::removeListener();
     delete this->listener;
 }
 
@@ -148,60 +148,60 @@ bool AppDelegate::applicationDidFinishLaunching() {
 
 - HelloWorldScene.h
 ```cpp
-    #ifndef __HELLOWORLD_SCENE_H__
-    #define __HELLOWORLD_SCENE_H__
+#ifndef __HELLOWORLD_SCENE_H__
+#define __HELLOWORLD_SCENE_H__
 
-    #include "cocos2d.h"
-    #include "MaioPlugin.h"
+#include "cocos2d.h"
+#include "MaioPlugin.h"
 
-    class HelloWorld : public cocos2d::Layer {
-        public:
-            // 省略
-                    
-            // ボタンがタップされた際のコールバックを宣言
-            void playCallback();
-    };
+class HelloWorld : public cocos2d::Layer {
+    public:
+        // 省略
 
-    #endif // __HELLOWORLD_SCENE_H__
+        // ボタンがタップされた際のコールバックを宣言
+        void playCallback();
+};
+
+#endif // __HELLOWORLD_SCENE_H__
 ```
 
 - HelloWorldScene.cpp
 ```cpp
-    #include "HelloWorldScene.h"
+#include "HelloWorldScene.h"
 
-    using maio::MaioPlugin;
-    using maio::MaioListener;
-    using maio::FailReason;
+using maio::MaioPlugin;
+using maio::MaioListener;
+using maio::FailReason;
 
-    USING_NS_CC;
+USING_NS_CC;
 
+// 省略
+
+bool HelloWorld::init() {
     // 省略
 
-    bool HelloWorld::init() {
-        // 省略
+    // ボタンの作成 
+    auto labelBeforeTap = Label::createWithTTF("Play", "fonts/arial.ttf", 24);       
+    labelBeforeTap->setOpacity(100);
+        
+    auto labelAfterTap = Label::createWithTTF("Play", "fonts/arial.ttf", 24);
+        
+    auto playButton= MenuItemSprite::create(labelBeforeTap, labelAfterTap, CC_CALLBACK_0(HelloWorld::playCallback, this));
+    auto playButtonMenu = Menu::create(playButton, NULL);
+        
+    playButtonMenu->setPosition(Vec2(visibleSize.width/2 + origin.x, visibleSize.height/2 + origin.y));
 
-        // ボタンの作成 
-        auto labelBeforeTap = Label::createWithTTF("Play", "fonts/arial.ttf", 24);       
-        labelBeforeTap->setOpacity(100);
-        
-        auto labelAfterTap = Label::createWithTTF("Play", "fonts/arial.ttf", 24);
-        
-        auto playButton= MenuItemSprite::create(labelBeforeTap, labelAfterTap, CC_CALLBACK_0(HelloWorld::playCallback, this));
-        auto playButtonMenu = Menu::create(playButton, NULL);
-        
-        playButtonMenu->setPosition(Vec2(visibleSize.width/2 + origin.x, visibleSize.height/2 + origin.y));
+    this->addChild(playButtonMenu, 0);
+}
 
-        this->addChild(playButtonMenu, 0);
+// ボタンがタップされた際に呼ばれるメソッド
+void HelloWorld::playCallback() {
+    if(MaioPlugin::canShow()){
+        MaioPlugin::show();
     }
+}
 
-    // ボタンがタップされた際に呼ばれるメソッド
-    void HelloWorld::playCallback() {
-        if(MaioPlugin::canShow()){
-            MaioPlugin::show();
-        }
-    }
-
-    // 省略
+// 省略
 ```
 
 実行時に以下のように表示されれば成功です。  
