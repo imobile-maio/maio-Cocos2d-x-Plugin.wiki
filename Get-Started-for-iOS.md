@@ -141,7 +141,7 @@ bool AppDelegate::applicationDidFinishLaunching() {
     //MaioListenerのインスタンスを作成
     this->listener = new SampleMaioListener();
     // maio SDK の初期化
-    MaioPlugin::start((char *)"DemoPublisherMedia", this->listener);
+    MaioPlugin::start("DemoPublisherMedia", this->listener);
     // 省略
 }
 ```
