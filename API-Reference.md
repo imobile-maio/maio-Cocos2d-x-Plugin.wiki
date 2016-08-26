@@ -7,19 +7,19 @@
 - [canShow()](#canshow)
 - [canShow(const std::string &zoneId)](#canshowconst-stdstring-zoneid)
 - [show()](#show)
-- [show(const std::string &zoneId)](#showchar-zoneid)
+- [show(const std::string &zoneId)](#showconst-stdstring-zoneid)
 - [setListener(MaioListener *listener)](#setlistenermaiolistener-listener)
 
 ## MaioListener Class
 
 ### Methods
 - [onInitialized()](#oninitialized)
-- [onChangedCanShow(const std::string zoneId, const bool newValue)](#onchangedcanshowconst-char-zoneid-const-bool-newvalue)
-- [onStartAd(const std::string zoneId)](#onstartadconst-char-zoneid)
-- [onFinishedAd(const std::string zoneId, const int playtime, const bool skipped, const std::string rewardParam)](#onfinishedadconst-char-zoneid-const-int-playtime-const-bool-skipped-const-char-rewardparam)
-- [onClickedAd(const std::string zoneId)](#onclickedadconst-char-zoneid)
-- [onClosedAd(const std::string zoneId)](#onclosedadconst-char-zoneid)
-- [onFailed(const std::string zoneId, const FailReason reason)](#onfailedconst-char-zoneid-const-failreason-reason)
+- [onChangedCanShow(const std::string zoneId, const bool newValue)](#onchangedcanshowconst-stdstring-zoneid-const-bool-newvalue)
+- [onStartAd(const std::string zoneId)](#onstartadconst-stdstring-zoneid)
+- [onFinishedAd(const std::string zoneId, const int playtime, const bool skipped, const std::string rewardParam)](#onfinishedadconst-stdstring-zoneid-const-int-playtime-const-bool-skipped-const-stdstring-rewardparam)
+- [onClickedAd(const std::string zoneId)](#onclickedadconst-stdstring-zoneid)
+- [onClosedAd(const std::string zoneId)](#onclosedadconst-stdstring-zoneid)
+- [onFailed(const std::string zoneId, const FailReason reason)](#onfailedconst-stdstring-zoneid-const-failreason-reason)
 
 ### [FailReason Enum](#failreason-enum-1)
 
