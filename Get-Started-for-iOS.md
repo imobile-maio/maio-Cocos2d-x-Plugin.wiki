@@ -1,6 +1,6 @@
 ## 1. Xcode による SDK の設定
 
-#### Maio.framework , CocosPlugin の導入
+#### MaioCocosPlugin の導入
 
 予め Cocos2d-x のプロジェクトを作成し、 Xcode 上で開いているものとします。
 
