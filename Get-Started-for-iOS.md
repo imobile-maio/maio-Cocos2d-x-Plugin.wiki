@@ -11,6 +11,11 @@
 1. 「MaioPlugin.h」 「MaioPlugin.mm」 を Classes フォルダにドラッグ＆ドロップします。  
 1. 同様に "Destination: Copy items if needed" にチェックを入れ、 Finish をクリックします。  
 ![追加されたファイル](https://github.com/imobile-maio/maio-Cocos2d-x-Plugin/blob/wiki/image2.png)
+1. プロジェクト名をクリックし、 General の Linked Frameworks and Libraries に以下のフレームワークを追加します。
+  - AdSupport.framework
+  - MobileCoreServices.framework
+  - CoreMedia.framework
+  - SystemConfiguration.framework
 
 ## 2. コードの実装
 
