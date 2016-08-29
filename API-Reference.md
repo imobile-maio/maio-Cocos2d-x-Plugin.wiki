@@ -14,12 +14,12 @@
 
 ### Methods
 - [onInitialized()](#oninitialized)
-- [onChangedCanShow(const std::string zoneId, const bool newValue)](#onchangedcanshowconst-stdstring-zoneid-const-bool-newvalue)
-- [onStartAd(const std::string zoneId)](#onstartadconst-stdstring-zoneid)
-- [onFinishedAd(const std::string zoneId, const int playtime, const bool skipped, const std::string rewardParam)](#onfinishedadconst-stdstring-zoneid-const-int-playtime-const-bool-skipped-const-stdstring-rewardparam)
-- [onClickedAd(const std::string zoneId)](#onclickedadconst-stdstring-zoneid)
-- [onClosedAd(const std::string zoneId)](#onclosedadconst-stdstring-zoneid)
-- [onFailed(const std::string zoneId, const FailReason reason)](#onfailedconst-stdstring-zoneid-const-failreason-reason)
+- [onChangedCanShow(const std::string &zoneId, const bool newValue)](#onchangedcanshowconst-stdstring-zoneid-const-bool-newvalue)
+- [onStartAd(const std::string &zoneId)](#onstartadconst-stdstring-zoneid)
+- [onFinishedAd(const std::string &zoneId, const int playtime, const bool skipped, const std::string &rewardParam)](#onfinishedadconst-stdstring-zoneid-const-int-playtime-const-bool-skipped-const-stdstring-rewardparam)
+- [onClickedAd(const std::string &zoneId)](#onclickedadconst-stdstring-zoneid)
+- [onClosedAd(const std::string &zoneId)](#onclosedadconst-stdstring-zoneid)
+- [onFailed(const std::string &zoneId, const FailReason reason)](#onfailedconst-stdstring-zoneid-const-failreason-reason)
 
 ### [FailReason Enum](#failreason-enum-1)
 
@@ -139,7 +139,7 @@ static void setListener(MaioListener *listener);
 virtual void onInitialized();
 ```
 --
-#### onChangedCanShow(const std::string zoneId, const bool newValue)
+#### onChangedCanShow(const std::string &zoneId, const bool newValue)
 広告の配信可能状態が変更された際に呼ばれます。
 
 ##### Parameters
@@ -152,10 +152,10 @@ virtual void onInitialized();
 
 ##### Declaration
 ```cpp
-virtual void onChangedCanShow(const std::string zoneId, const bool newValue);
+virtual void onChangedCanShow(const std::string &zoneId, const bool newValue);
 ```
 --
-#### onStartAd(const std::string zoneId)
+#### onStartAd(const std::string &zoneId)
 広告が再生される直前に呼ばれます。  
 最初の再生開始の直前にのみ呼ばれ、リプレイ再生の直前には呼ばれません。
 
@@ -166,10 +166,10 @@ virtual void onChangedCanShow(const std::string zoneId, const bool newValue);
 
 ##### Declaration
 ```cpp
-virtual void onStartAd(const std::string zoneId);
+virtual void onStartAd(const std::string &zoneId);
 ```
 --
-#### onFinishedAd(const std::string zoneId, const int playtime, const bool skipped, const std::string rewardParam)
+#### onFinishedAd(const std::string &zoneId, const int playtime, const bool skipped, const std::string &rewardParam)
 広告の再生が終了したら呼ばれます。  
 最初の再生終了時にのみ呼ばれ、リプレイ再生の終了時には呼ばれません。
 
@@ -191,13 +191,13 @@ virtual void onStartAd(const std::string zoneId);
   
 ##### Declaration
 ```cpp
-virtual void onFinishedAd(const std::string zoneId, 
+virtual void onFinishedAd(const std::string &zoneId, 
                           const int playtime, 
                           const bool skipped, 
-                          const std::string rewardParam);
+                          const std::string &rewardParam);
 ```
 --
-#### onClickedAd(const std::string zoneId)
+#### onClickedAd(const std::string &zoneId)
 広告がタップされ、ストアや外部リンクへ遷移した時に呼ばれます。
 
 ##### Parameters
@@ -207,10 +207,10 @@ virtual void onFinishedAd(const std::string zoneId,
   
 ##### Declaration
 ```cpp
-virtual void onClickedAd(const std::string zoneId);
+virtual void onClickedAd(const std::string &zoneId);
 ```
 --
-#### onClosedAd(const std::string zoneId)
+#### onClosedAd(const std::string &zoneId)
 広告が閉じられた際に呼ばれます。
 
 ##### Parameters
@@ -220,10 +220,10 @@ virtual void onClickedAd(const std::string zoneId);
 
 ##### Declaration
 ```cpp
-virtual void onClosedAd(const std::string zoneId);
+virtual void onClosedAd(const std::string &zoneId);
 ```
 --
-#### onFailed(const std::string zoneId, const FailReason reason)
+#### onFailed(const std::string &zoneId, const FailReason reason)
 SDK 内でエラーを検知した際に呼ばれます。  
 発生タイミングは不定ですので、ログ出力やエラー計測以外の**具体的な処理（ビジネスロジック等）を行わないで**下さい。
 
@@ -238,7 +238,7 @@ SDK 内でエラーを検知した際に呼ばれます。
   
 ##### Declaration
 ```cpp
-virtual void onFailed(const std::string zoneId, const FailReason reason);
+virtual void onFailed(const std::string &zoneId, const FailReason reason);
 ```
 
 ## FailReason Enum
