@@ -157,7 +157,6 @@ bool AppDelegate::applicationDidFinishLaunching() {
 #define __HELLOWORLD_SCENE_H__
 
 #include "cocos2d.h"
-#include "MaioPlugin.h"
 
 class HelloWorld : public cocos2d::Layer {
     public:
@@ -173,6 +172,7 @@ class HelloWorld : public cocos2d::Layer {
 - HelloWorldScene.cpp
 ```cpp
 #include "HelloWorldScene.h"
+#include "MaioPlugin.h"
 
 using maio::MaioPlugin;
 using maio::MaioListener;
