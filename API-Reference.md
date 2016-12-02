@@ -51,7 +51,7 @@ static std::string getSdkVersion();
 ```
 --
 #### start(const std::string &mediaId, MaioListener *listener)
-SDK のセットアップを開始します。
+SDK の初期化を開始します。
 ##### Parameters
 - *mediaId*
 
