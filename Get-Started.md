@@ -27,6 +27,7 @@ bool AppDelegate::applicationDidFinishLaunching() {
     
     // MaioPlugin の初期化
     // MAIO_MEDIA_ID は、Maio管理画面より割り当てられたメディアIDに差し替えてください。
+    // 初期化時点でイベントリスナー用のオブジェクトを生成できる場合、第二引数に指定してください。
     MaioPlugin::start("MAIO_MEDIA_ID", NULL);
     
     // ... 略 ...
@@ -63,7 +64,6 @@ class HelloWorld : public cocos2d::Layer, public maio::MaioListener {
 // HelloWorldScene.cpp
 
 // ... 略 ...
-#include "MaioPlugin.h"
 using maio::MaioPlugin;
 
 // ... 略 ...
