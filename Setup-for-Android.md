@@ -24,11 +24,12 @@ Cocos2d-xは予め導入済みであることを前提としています。
 
 1. プラグインをプロジェクトに反映します。
     * `SampleProject/proj.android-studio/app/jni/Android.mk`をテキストエディタなどで開き、以下の箇所を編集します。
-        ```
+        ```mk
         LOCAL_SRC_FILES := hellocpp/main.cpp \
                         ../../../Classes/AppDelegate.cpp \
                         ../../../Classes/HelloWorldScene.cpp \
-                        ../../../Classes/MaioPlugin.cpp (追加)
+                        # 以下を追加
+                        ../../../Classes/MaioPlugin.cpp
         ```
 2. プロジェクトをAndroid Studioで開きます。
     * Android Studioを起動します。
@@ -91,7 +92,7 @@ Cocos2d-xは予め導入済みであることを前提としています。
             }
             ```
 
-        * Applicationを継承しているクラスがない場合、`org.cocos2dx.cpp`のフォルダ下に以下の内容のクラスを作成してください。
+        * Applicationを継承しているクラスがない場合、`SampleProject/proj.anrdoid-studio/app/src/org/cocos2dx/cpp`フォルダ下に以下の内容のクラスを作成してください。
 
             ```java
             package org.cocos2dx.cpp;
