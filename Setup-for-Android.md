@@ -46,8 +46,13 @@ Cocos2d-xは予め導入済みであることを前提としています。
 
         ```gradle
         android {
+            // compileSdkVersion 22
+            compileSdkVersion 23
+
             ...
             defaultConfig {
+                // minSdkVersion 10
+                minSdkVersion 14
                 ...
                 multiDexEnabled true
             }
@@ -123,6 +128,16 @@ Cocos2d-xは予め導入済みであることを前提としています。
             ...
         ```
         - `BaseApplication`は作成したApplicationを継承したクラス名を記述してください。
+
+        #### Cannot resolve symbol 'Multidex' と表示される場合
+
+        * `build.gradle`に以下を追加してください。
+            ```gradle
+            dependencies {
+                ...
+                compile 'com.android.support:multidex:+'
+            }
+            ```
 
 # 4. 広告の表示
 [https://github.com/imobile-maio/maio-iOS-SDK/wiki/Get-Started](https://github.com/imobile-maio/maio-iOS-SDK/wiki/Get-Started)
