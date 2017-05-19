@@ -3,23 +3,23 @@
 ### Methods
 - [getSdkVersion()](#getsdkversion)
 - [setAdTestMode(bool adTestMode)](#setadtestmodebool-adtestmode)
-- [start( const char *mediaId, MaioListener *listener )](#startconst-stdstring-mediaid-maiolistener-listener)
+- [start( const char *mediaId, MaioListener *listener )](#start-const-char-mediaid-maiolistener-listener-)
 - [canShow()](#canshow)
-- [canShow( const char *zoneId )](#canshowconst-stdstring-zoneid)
+- [canShow( const char *zoneId )](#canshow-const-char-zoneid-)
 - [show()](#show)
-- [show( const char *zoneId )](#showconst-stdstring-zoneid)
+- [show( const char *zoneId )](#show-const-char-zoneid-)
 - [setListener(MaioListener *listener)](#setlistenermaiolistener-listener)
 
 ## MaioListener Class
 
 ### Methods
 - [onInitialized()](#oninitialized)
-- [onChangedCanShow( const char *zoneId, const bool newValue )](#onchangedcanshowconst-stdstring-zoneid-const-bool-newvalue)
-- [onStartAd( const char *zoneId )](#onstartadconst-stdstring-zoneid)
-- [onFinishedAd( const char *zoneId, const int playtime, const bool skipped, const char *rewardParam )](#onfinishedadconst-stdstring-zoneid-const-int-playtime-const-bool-skipped-const-stdstring-rewardparam)
-- [onClickedAd( const char *zoneId )](#onclickedadconst-stdstring-zoneid)
-- [onClosedAd( const char *zoneId )](#onclosedadconst-stdstring-zoneid)
-- [onFailed( const char *zoneId, const FailReason reason )](#onfailedconst-stdstring-zoneid-const-failreason-reason)
+- [onChangedCanShow( const char *zoneId, const bool newValue )](#onchangedcanshow-const-char-zoneid-const-bool-newvalue-)
+- [onStartAd( const char *zoneId )](#onstartad-const-char-zoneid-)
+- [onFinishedAd( const char *zoneId, const int playtime, const bool skipped, const char *rewardParam )](#onfinishedad-const-char-zoneid-const-int-playtime-const-bool-skipped-const-char-rewardparam-)
+- [onClickedAd( const char *zoneId )](#onclickedad-const-char-zoneid-)
+- [onClosedAd( const char *zoneId )](#onclosedad-const-char-zoneid-)
+- [onFailed( const char *zoneId, const FailReason reason )](#onfailed-const-char-zoneid-const-failreason-reason-)
 
 ### [FailReason Enum](#failreason-enum-1)
 
