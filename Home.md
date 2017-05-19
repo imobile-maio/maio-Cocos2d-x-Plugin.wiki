@@ -2,7 +2,7 @@
 
 # maio-cocos2dx-Plugin
 
-* Cocos2d-x Plugin Version: 1.0.0
+* Cocos2d-x Plugin Version: 1.0.0β
 
 ## サンプルとして同梱しているSDK
 
