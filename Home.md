@@ -16,3 +16,6 @@
 
 ## API Reference
 https://github.com/imobile-maio/maio-Cocos2d-x-Plugin/wiki/API-Reference
+
+## 動作確認
+https://github.com/imobile-maio/maio-Cocos2d-x-Plugin/wiki/Verifications
