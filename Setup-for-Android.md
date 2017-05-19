@@ -56,7 +56,8 @@ Cocos2d-xは予め導入済みであることを前提としています。
                 ...
                 multiDexEnabled true
             }
-            // Optional: OutOfMemoryでビルド失敗するケースがある
+
+            // Optional: Cocos2d-x v3.15にてOutOfMemoryでビルド失敗するケースがある
             dexOptions {
                 javaMaxHeapSize "2g"
             }
