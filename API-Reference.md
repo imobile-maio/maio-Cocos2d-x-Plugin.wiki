@@ -9,6 +9,7 @@
 - [show()](#show)
 - [show( const char *zoneId )](#show-const-char-zoneid-)
 - [setListener(MaioListener *listener)](#setlistenermaiolistener-listener)
+- [removeListener()](#removelistener)
 
 ## MaioListener Class
 
@@ -124,6 +125,17 @@ static void show( const char *zoneId );
 ```cpp
 static void setListener(MaioListener *listener);
 ```
+--
+
+#### removeListener()
+イベントを受け取るリスナーを解除します。
+
+##### Declaration
+
+```cpp
+static void removeListener();
+```
+
 --
 
 ## MaioListener Class
