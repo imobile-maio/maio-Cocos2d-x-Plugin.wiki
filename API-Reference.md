@@ -48,7 +48,7 @@ maio SDK のバージョンを返します。
 
 ##### Declaration
 ```cpp
-static std::string getSdkVersion();
+static const char* getSdkVersion();
 ```
 --
 #### start( const char *mediaId, MaioListener *listener )
@@ -64,7 +64,7 @@ SDK の初期化を開始します。
 ##### Declaration
 
 ```cpp
-static void start(const std::string &mediaId, MaioListener *listener);
+static void start(const char *mediaId, MaioListener *listener);
 ```
 --
 #### canShow()
@@ -250,7 +250,7 @@ SDK 内でエラーを検知した際に呼ばれます。
   
 ##### Declaration
 ```cpp
-virtual void onFailed(const std::string &zoneId, const FailReason reason);
+virtual void onFailed(const char* &zoneId, const FailReason reason);
 ```
 
 ## FailReason Enum
