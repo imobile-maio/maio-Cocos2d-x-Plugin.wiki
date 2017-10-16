@@ -1,6 +1,6 @@
 # 1. 広告の表示方法
 
-以下は[Get Started(iOS)]()または[Get Started(Android Studio)]()の手順が完了していることを前提とします。
+以下は[Setup for iOS](https://github.com/imobile-maio/maio-Cocos2d-x-Plugin/wiki/Setup-for-iOS)または[Setup for Android](https://github.com/imobile-maio/maio-Cocos2d-x-Plugin/wiki/Setup-for-Android)の手順が完了していることを前提とします。
 
 ## 1.1 コード実装例
 
