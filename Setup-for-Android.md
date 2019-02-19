@@ -64,8 +64,8 @@ Cocos2d-xは予め導入済みであることを前提としています。
         }
 
         dependencies {
-            compile fileTree(include: ['*.jar'], dir: 'libs')
-            compile 'com.google.android.gms:play-services:+'
+            implementation fileTree(include: ['*.jar'], dir: 'libs')
+            implementation 'com.google.android.gms:play-services-ads:+'
             ...
         }
         ```
@@ -140,7 +140,7 @@ Cocos2d-xは予め導入済みであることを前提としています。
             ```gradle
             dependencies {
                 ...
-                compile 'com.android.support:multidex:+'
+                implementation 'com.android.support:multidex:+'
             }
             ```
 
