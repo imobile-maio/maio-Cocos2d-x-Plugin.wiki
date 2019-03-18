@@ -9,20 +9,56 @@ Cocos2d-xは予め導入済みであることを前提としています。
 
 以下、Cocos2d-xプロジェクトを`SampleProject`とします。
 
-# 2. プラグインの導入
+# 2. プラグインの導入
 
 1. `SampleProject/Classes`フォルダに以下３つのファイルをコピーします。
     * MaioPlugin.h
         - Maioプラグインのヘッダファイルです。
     * MaioPlugin.cpp
-        - Android向けのMaioプラグインの実装ファイルです。
+        - Android向けのMaioプラグインの実装ファイルです。
 1. `SampleProject/proj.android-studio/app/src`に以下のフォルダをコピーします
     * `jp/maio/sdk/plugin/cocos/android/MaioPlugin.java`
-        - Android向けのMaioプラグインのネイティブファイルです。`jp`フォルダごとコピーしてください。
+        - Android向けのMaioプラグインのネイティブファイルです。`jp`フォルダごとコピーしてください。
 
 # 3. Android Studioの設定
 
 1. プラグインをプロジェクトに反映します。
+
+    ### cocos2d-x 3.17 以上の場合
+
+    #### ndk-build の場合
+
+    * `SampleProject/proj.android-studio/gradle.properties`をテキストエディタなどで開き、`PROP_BUILD_TYPE=cmake` を `PROP_BUILD_TYPE=ndk-build` に変更します。
+
+    * `SampleProject/proj.android-studio/app/jni/Android.mk`をテキストエディタなどで開き、以下の箇所を編集します。
+        ```mk
+        LOCAL_SRC_FILES := $(LOCAL_PATH)/hellocpp/main.cpp \
+                        $(LOCAL_PATH)/../../../Classes/AppDelegate.cpp \
+                        $(LOCAL_PATH)/../../../Classes/HelloWorldScene.cpp \
+                        # 以下を追加
+                        $(LOCAL_PATH)/../../../Classes/MaioPlugin.cpp
+        ```
+    #### cmake の場合
+
+    * `SampleProject/CMakeLists.txt`をテキストエディタなどで開き、以下の箇所を編集します。
+
+        ```mk
+        if(ANDROID)
+         # change APP_NAME to the share library name for Android, it's value depend on AndroidManifest.xml
+         set(APP_NAME MyGame)
+         list(APPEND GAME_SOURCE
+              proj.android/app/jni/hellocpp/main.cpp
+              )
+         # 以下を追加
+         list(APPEND GAME_SOURCE
+             Classes/MaioPlugin.cpp
+             )
+         list(APPEND GAME_HEADER
+             Classes/MaioPlugin.h
+             )
+        ```
+    ### cocos2d-x 3.17 未満の場合
+
     * `SampleProject/proj.android-studio/app/jni/Android.mk`をテキストエディタなどで開き、以下の箇所を編集します。
         ```mk
         LOCAL_SRC_FILES := hellocpp/main.cpp \
@@ -31,58 +67,38 @@ Cocos2d-xは予め導入済みであることを前提としています。
                         # 以下を追加
                         ../../../Classes/MaioPlugin.cpp
         ```
-2. プロジェクトをAndroid Studioで開きます。
+2. プロジェクトをAndroid Studioで開きます。
     * Android Studioを起動します。
     * `Open an existing Android Studio project`を選択します。
     * `SampleProject/proj.android-studio`を選択し、OKを押します。
 
-3. Maio Android SDKを導入します。
+3. Maio Android SDKを導入します。
 
     [maio-Android-SDK/Project Setup Android Studio](https://github.com/imobile-maio/maio-Android-SDK/wiki/Project-Setup---Android-Studio#2-google-play-services%E3%81%AE%E5%B0%8E%E5%85%A5)
 
-    * `SampleProject/proj.android-studio/app/libs`に`maio.jar`をコピーします。
+    * `SampleProject/proj.android-studio/app/libs`に`maio.jar`をコピーします。
 
-    * `SampleProject/app/build.gradle`に**Google Play Services**の設定を追加します。(既に存在する場合、追加する必要はありません)
+    * `SampleProject/app/build.gradle`に**Google Play Services**の設定を追加します。(既に存在する場合、追加する必要はありません)
 
         ```gradle
-        android {
-            // compileSdkVersion 22
-            compileSdkVersion 23
-
-            ...
-            defaultConfig {
-                // minSdkVersion 10
-                minSdkVersion 14
-                ...
-                multiDexEnabled true
-            }
-
-            // Optional: Cocos2d-x v3.15にてOutOfMemoryでビルド失敗するケースがある
-            dexOptions {
-                javaMaxHeapSize "2g"
-            }
-        }
-
         dependencies {
             implementation fileTree(include: ['*.jar'], dir: 'libs')
-            implementation 'com.google.android.gms:play-services-ads:+'
+            implementation 'com.google.android.gms:play-services-ads-identifier:+'
             ...
         }
         ```
     * Android Manifestの`Application`タグの下に以下を追加します。   
         ```xml
-        <activity
-            android:name="jp.maio.sdk.android.AdFullscreenActivity" 
-            android:label="maiosdk" 
-            android:configChanges="orientation|screenLayout|screenSize|smallestScreenSize" 
-            android:hardwareAccelerated="true" 
-            android:theme="@android:style/Theme.NoTitleBar.Fullscreen" >
-            <intent-filter>
-                <data android:scheme="jp.maio.sdk.android"/>
-                <action android:name="android.intent.action.VIEW" />
-                <category android:name="android.intent.category.DEFAULT" />
-                <category android:name="android.intent.category.BROWSABLE" />
-            </intent-filter>
+        <activity  
+                  android:name="jp.maio.sdk.android.AdFullscreenActivity"  
+                  android:configChanges="orientation|screenLayout|screenSize"  
+                  android:hardwareAccelerated="true"  
+                  android:theme="@android:style/Theme.NoTitleBar.Fullscreen" >  
+        </activity>
+        <activity            
+                  android:name="jp.maio.sdk.android.HtmlBasedAdActivity"            
+                  android:configChanges="keyboardHidden|orientation|screenSize"            
+                  android:theme="@android:style/Theme.NoTitleBar.Fullscreen" >
         </activity>
         ```
 
